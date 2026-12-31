@@ -18,6 +18,11 @@ section{scroll-margin-top:16px;padding:68px 0;border-bottom:1px solid var(--line
 @media(max-width:850px){.wrap{width:calc(100% - 40px)}.hero{grid-template-columns:1fr .65fr;gap:25px;padding:48px 0}.hero h1{font-size:clamp(3rem,8vw,5rem)}.portrait{min-height:0;padding:15px}.intro{grid-template-columns:1fr;gap:10px}.evidence>div{padding:8px 16px}.connect .wrap{align-items:flex-start;flex-direction:column}.case{grid-template-columns:1fr;gap:9px}section{padding:46px 0}}
 @media(max-width:600px){.wrap{width:calc(100% - 32px)}.bar{gap:8px;align-items:flex-start}.brand small{font-size:11px}nav{width:100%;gap:0;justify-content:space-between}nav a{min-height:44px;display:flex;align-items:center;font-size:13px}.hero{grid-template-columns:1fr;padding:37px 0 32px;gap:30px}.portrait{max-width:300px;width:100%;justify-self:start}.hero h1{font-size:clamp(3rem,13vw,4.2rem)}.evidence{grid-template-columns:1fr;padding:10px 18px}.evidence>div{border-right:0;border-bottom:1px solid #34505b;padding:14px 0}.focus,.projects,.education{grid-template-columns:1fr;gap:15px}.case{padding:20px 0}.demo{padding:14px}.stats{gap:6px}.stat{padding:9px}.stat strong{font-size:1.5rem}.stat span{font-size:11px}.actions .btn{width:100%}.connect .actions{width:100%}.project{min-height:0}.connect h2{font-size:2.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Consent-aware website analytics */
+.analytics-panel{position:fixed;right:24px;bottom:24px;z-index:20;width:min(420px,calc(100% - 48px));max-height:calc(100vh - 48px);overflow:auto;background:var(--white);border:1px solid #b4c7c5;border-radius:10px;padding:20px 22px;box-shadow:0 8px 30px rgba(16,42,53,.14);color:var(--ink)}
+.analytics-panel[hidden]{display:none}.analytics-panel h2{font-size:1.3rem;margin:0 0 9px;letter-spacing:-.02em}.analytics-panel p{font-size:14px;line-height:1.55;color:var(--soft);margin-bottom:12px}.analytics-panel a{font-size:13px;color:var(--teal);font-weight:600}.consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}.consent-actions button{width:100%;min-height:46px;border:1px solid var(--teal);border-radius:5px;background:white;color:var(--teal);font-weight:700;cursor:pointer}.consent-actions button:hover{background:var(--pale)}.consent-status{font-size:12px;color:var(--soft);margin-top:8px}.privacy-controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.privacy-controls button{border:0;background:transparent;color:var(--teal);font-size:13px;font-weight:600;padding:7px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.privacy-details{max-width:var(--max);margin:0 auto 16px;padding:12px 0 4px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}.privacy-details summary{color:var(--teal);font-weight:650;cursor:pointer}.privacy-details p{margin:8px 0}.privacy-details a{font-weight:600}
+@media(max-width:600px){.analytics-panel{right:12px;bottom:12px;width:calc(100% - 24px);max-height:calc(100vh - 24px);padding:16px}.privacy-details{padding-inline:0}}
 </style>
 </head>
 <body>
@@ -43,7 +48,87 @@ section{scroll-margin-top:16px;padding:68px 0;border-bottom:1px solid var(--line
 </div></div></section>
 <section id="education"><div class="wrap"><h2>Education</h2><div class="education"><article><h3>Doctor of Business Administration</h3><p>National University · In progress</p></article><article><h3>Master’s in Information Systems</h3><p>Information systems management</p></article><article><h3>Bachelor’s in Management</h3><p>Information technology concentration</p></article></div></div></section>
 <section class="connect" id="connect"><div class="wrap"><div><h2>Let’s connect.</h2><p>IT operations leadership, service delivery, technology modernization and governance.</p></div><div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/marvin-smith-dewayne/">Connect on LinkedIn ↗</a><a class="btn" href="https://github.com/MSmithInfoSys">Explore GitHub ↗</a></div></div></section>
-</main><footer><div class="wrap"><span>© Marvin Smith</span><span>Professional portfolio · Illustrative examples only</span></div></footer>
+</main><footer><div class="wrap"><span>© 2027 Marvin Smith</span><div class="privacy-controls"><span>Professional portfolio · Illustrative examples only</span><button id="analytics-settings" type="button" aria-controls="analytics-banner" aria-expanded="false">Analytics settings</button></div></div><div class="wrap"><details class="privacy-details" id="website-privacy"><summary>Privacy &amp; analytics</summary><p>Marvin Smith operates this professional portfolio. The site uses optional Google Analytics through Google Tag Manager to understand website traffic and visitor interactions. If you accept, Google may collect measurement events, device and browser information, approximate location, and use cookies or similar identifiers. Analytics is disabled until you accept; advertising consent is denied.</p><p>Your preference is saved locally on this browser. You may decline or change it at any time using Analytics settings. Declining does not restrict access to the portfolio. For information about how Google collects and processes data, see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a>. The website is hosted on GitHub Pages; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's privacy statement</a> for hosting-related processing.</p></details></div></footer>
+<aside class="analytics-panel" id="analytics-banner" aria-labelledby="analytics-title" hidden><h2 id="analytics-title">Website Analytics</h2><p>This portfolio uses optional Google Analytics to understand website traffic and improve the visitor experience.</p><div class="consent-actions"><button id="analytics-accept" type="button">Accept</button><button id="analytics-decline" type="button">Decline</button></div><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a><span aria-hidden="true"> · </span><a href="#website-privacy" id="analytics-privacy-link">Privacy &amp; analytics</a><div class="consent-status" id="analytics-status" aria-live="polite"></div></aside>
 <script>
 const data=[["Core identity interruption","P1","Identity team","Investigating"],["Site network degradation","P2","Network team","Monitoring"],["Endpoint enrollment failure","P2","Workplace IT","In progress"],["Access request delay","P3","Service desk","Assigned"],["Printer queue incident","P3","Unassigned","New"]];const priority=document.getElementById("priority"),ownership=document.getElementById("ownership"),rows=document.getElementById("rows");function render(){const filtered=data.filter(row=>(priority.value==="all"||row[1]===priority.value)&&(ownership.value==="all"||(ownership.value==="assigned"?row[2]!=="Unassigned":row[2]==="Unassigned")));rows.replaceChildren();for(const row of filtered){const tr=document.createElement("tr");row.forEach((value,i)=>{const cell=document.createElement("td");cell.textContent=value;if(i===1&&value==="P1")cell.className="critical";tr.append(cell)});rows.append(tr)}if(!filtered.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="No sample incidents match these filters.";tr.append(td);rows.append(tr)}document.getElementById("count").textContent=filtered.length;document.getElementById("critical").textContent=filtered.filter(r=>r[1]==="P1").length;document.getElementById("assigned").textContent=filtered.filter(r=>r[2]!=="Unassigned").length}priority.addEventListener("change",render);ownership.addEventListener("change",render);
-</script></body></html>
+</script>
+<script>
+(function () {
+  'use strict';
+  const CONTAINER_ID = 'GTM-P8MCVQ3M';
+  const MEASUREMENT_ID = 'G-8VJK8FYHF4';
+  const KEY = 'msmith-portfolio-analytics-consent-v1';
+  const banner = document.getElementById('analytics-banner');
+  const settings = document.getElementById('analytics-settings');
+  const status = document.getElementById('analytics-status');
+  const accept = document.getElementById('analytics-accept');
+  const decline = document.getElementById('analytics-decline');
+  let loaded = false;
+  let choice = null;
+  try { choice = localStorage.getItem(KEY); } catch (_) {}
+  if (choice !== 'accepted' && choice !== 'declined') choice = null;
+  function save(value) {
+    choice = value;
+    try { localStorage.setItem(KEY, value); return true; } catch (_) { return false; }
+  }
+  function showBanner() {
+    banner.hidden = false;
+    settings.setAttribute('aria-expanded', 'true');
+    status.textContent = choice === 'accepted' ? 'Current preference: accepted.' : choice === 'declined' ? 'Current preference: declined.' : 'Analytics is off unless you accept.';
+  }
+  function hideBanner() { banner.hidden = true; settings.setAttribute('aria-expanded', 'false'); }
+  function enableAnalytics() {
+    if (loaded || choice !== 'accepted') return;
+    loaded = true;
+    window['ga-disable-' + MEASUREMENT_ID] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {analytics_storage:'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+    window.gtag('set', 'allow_google_signals', false);
+    window.gtag('set', 'allow_ad_personalization_signals', false);
+    window.gtag('consent', 'update', {analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+    window.gtag('js', new Date());
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(CONTAINER_ID);
+    tag.id = 'portfolio-analytics-tag';
+    document.head.appendChild(tag);
+  }
+  function clearAnalyticsCookies() {
+    const host = location.hostname;
+    const cookieNames = document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(name => /^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(name));
+    for (const name of cookieNames) {
+      document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';
+      document.cookie = name + '=; Max-Age=0; path=/; domain=' + host + '; SameSite=Lax';
+    }
+  }
+  accept.addEventListener('click', function () { save('accepted'); enableAnalytics(); hideBanner(); settings.focus({preventScroll:true}); });
+  decline.addEventListener('click', function () {
+    const wasLoaded = loaded;
+    const saved = save('declined');
+    window['ga-disable-' + MEASUREMENT_ID] = true;
+    clearAnalyticsCookies();
+    hideBanner();
+    if (wasLoaded && saved) { location.reload(); return; }
+    if (wasLoaded) {
+      // If local storage is blocked, reload without a persisted opt-in.
+      location.reload(); return;
+    }
+    settings.focus({preventScroll:true});
+  });
+  settings.addEventListener('click', function () {
+    if (!banner.hidden) { hideBanner(); return; }
+    showBanner();
+    accept.focus({preventScroll:true});
+  });
+  document.getElementById('analytics-privacy-link').addEventListener('click', function () {
+    document.getElementById('website-privacy').open = true;
+    hideBanner();
+  });
+  if (choice === 'accepted') { enableAnalytics(); hideBanner(); }
+  else if (choice === 'declined') { window['ga-disable-' + MEASUREMENT_ID] = true; hideBanner(); }
+  else { window['ga-disable-' + MEASUREMENT_ID] = true; showBanner(); }
+})();
+</script>
+</body></html>
